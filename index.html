@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- saved from url=(0239)https://p3-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/83c11eb90e8d4814bf6ff2e09642842e.html?lk3s=8e244e95&rcl=2026120417522743994FA7B67686E4BBA7&rrcfp=cb23d0ed&x-expires=1796983367&x-signature=lNWI7RsR8FPERCPB8csgee99FHk%3D -->
+<html lang="vi"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HSK 学习乐园 · Ôn luyện HSK cùng cô Tuyết</title>
 <style>
 /* ===================== 基础变量与重置 ===================== */
@@ -27,14 +27,17 @@ body[data-level="1"]{--accent:#e8833a;--accent-2:#c9642a;--accent-soft:rgba(232,
 body[data-level="2"]{--accent:#12a08a;--accent-2:#0b7a69;--accent-soft:rgba(18,160,138,.14);}
 body[data-level="3"]{--accent:#8b5cd6;--accent-2:#6a3fb8;--accent-soft:rgba(139,92,214,.14);}
 
-html{scroll-behavior:smooth;}
+html{scroll-behavior:smooth;overflow-y:auto;}
 body{
   font-family:'Tahoma','KaiTi','STKaiti','楷体','Kaiti SC',serif;
   background:linear-gradient(160deg,#faf7f3 0%,#f3ece4 45%,#ebe1d6 100%);
   color:var(--ink);
   min-height:100vh;
+  min-height:100dvh;
   padding:0 18px 80px;
   overflow-x:hidden;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
   -webkit-font-smoothing:antialiased;
 }
 
@@ -1193,7 +1196,7 @@ body{
 .app-wrapper {
     max-width: 1340px;
     margin: 0 auto;
-    animation: fadeUp 0.6s var(--ease-out) both;
+    animation: fadeUp 0.6s var(--ease-out) backwards;
 }
 
 @keyframes fadeUp {
@@ -1338,7 +1341,7 @@ body{
 .page-study { display: none; }
 .page-study.active {
     display: block;
-    animation: fadeUp 0.5s var(--ease-out) both;
+    animation: fadeUp 0.5s var(--ease-out) backwards;
 }
 
 .study-container {
@@ -1997,7 +2000,11 @@ button:focus-visible {
 
 @media (max-width: 640px) {
     #screen-reading {
-        padding: 20px 14px calc(96px + env(safe-area-inset-bottom, 0px));
+        padding: 20px 14px calc(150px + env(safe-area-inset-bottom, 0px));
+    }
+
+    #screen-reading .study-container {
+        padding-bottom: 40px;
     }
 
     .app-header { margin-bottom: 20px; padding: 4px 0; }
@@ -3376,11 +3383,11 @@ body{
               'PingFang SC','Hiragino Sans GB', sans-serif;
 }
 </style>
-</style>
+
 </head>
-</style>
-</style>
-</head>
+
+
+
 <body data-level="0">
 
 <div class="orb orb-1"></div>
@@ -3407,7 +3414,85 @@ body{
       <h1>Chinh phục <span class="grad">HSK3.0</span></h1>
       <p>Chọn cấp độ của bạn và bắt đầu luyện tập nào!<br>选择你的等级，开始闯关吧！</p>
     </div>
-    <div class="level-grid" id="levelGrid"></div>
+    <div class="level-grid" id="levelGrid">
+      <div class="level-card" data-lv="1" onclick="openLevel(1)">
+        <div class="lc-top">
+          <div class="lc-badge">HSK 1 一级</div>
+          <div class="lc-emoji">🌱</div>
+        </div>
+        <div class="lc-zh">一级 · 打好基础</div>
+        <div class="lc-desc">Nền tảng vững chắc · 打好基础</div>
+                <div class="lc-stats">
+          <div class="lc-stat">
+            <b>501</b>
+            <div class="lc-stat-text">
+              <span>từ vựng</span>
+              <span>词汇</span>
+            </div>
+          </div>
+          <div class="lc-stat">
+            <b>15</b>
+            <div class="lc-stat-text">
+              <span>bài học</span>
+              <span>课文</span>
+            </div>
+          </div>
+        </div>
+        <div class="lc-arrow">→</div>
+      </div>
+    
+      <div class="level-card" data-lv="2" onclick="openLevel(2)">
+        <div class="lc-top">
+          <div class="lc-badge">HSK 2 二级</div>
+          <div class="lc-emoji">🌿</div>
+        </div>
+        <div class="lc-zh">二级 · 拓展交流</div>
+        <div class="lc-desc">Mở rộng giao tiếp · 拓展交流</div>
+                <div class="lc-stats">
+          <div class="lc-stat">
+            <b>774</b>
+            <div class="lc-stat-text">
+              <span>từ vựng</span>
+              <span>词汇</span>
+            </div>
+          </div>
+          <div class="lc-stat">
+            <b>15</b>
+            <div class="lc-stat-text">
+              <span>bài học</span>
+              <span>课文</span>
+            </div>
+          </div>
+        </div>
+        <div class="lc-arrow">→</div>
+      </div>
+    
+      <div class="level-card" data-lv="3" onclick="openLevel(3)">
+        <div class="lc-top">
+          <div class="lc-badge">HSK 3 三级</div>
+          <div class="lc-emoji">🌳</div>
+        </div>
+        <div class="lc-zh">三级 · 提升思维</div>
+        <div class="lc-desc">Nâng cao tư duy · 提升思维</div>
+                <div class="lc-stats">
+          <div class="lc-stat">
+            <b>969</b>
+            <div class="lc-stat-text">
+              <span>từ vựng</span>
+              <span>词汇</span>
+            </div>
+          </div>
+          <div class="lc-stat">
+            <b>18</b>
+            <div class="lc-stat-text">
+              <span>bài học</span>
+              <span>课文</span>
+            </div>
+          </div>
+        </div>
+        <div class="lc-arrow">→</div>
+      </div>
+    </div>
      <!-- 初级阅读练习 入口 -->
     <div class="level-grid" style="margin-top:24px;">
       <div class="level-card" data-lv="reading" onclick="openReading()" style="--lc1:#3aa9c9;--lc2:#2a7f9e;">
@@ -3418,7 +3503,7 @@ body{
         <div class="lc-desc">阅读与停顿练习 · Luyện đọc và ngắt nghỉ</div>
         <div class="lc-stats">
           <div class="lc-stat">
-            <b style="color:#2a7f9e !important;" id="readingDocCount">0</b>
+            <b style="color:#2a7f9e !important;" id="readingDocCount">39</b>
             <div class="lc-stat-text">
               <span>bài đọc</span>
               <span>阅读篇目</span>
@@ -3442,7 +3527,7 @@ body{
         <div class="lc-desc">高阶阅读与朗读 · Đọc nâng cao HSK5+</div>
         <div class="lc-stats">
           <div class="lc-stat">
-            <b style="color:#6a3fb8 !important;" id="reading5DocCount">0</b>
+            <b style="color:#6a3fb8 !important;" id="reading5DocCount">6</b>
             <div class="lc-stat-text">
               <span>bài đọc</span>
               <span>阅读篇目</span>
@@ -3507,7 +3592,202 @@ body{
 
         <!-- ===== 主页 ===== -->
         <div class="page-home" id="pageHome">
-            <div class="reading-card-grid" id="cardGrid"></div>
+            <div class="reading-card-grid" id="cardGrid"><div class="doc-card">
+                    <div class="card-icon">🌈</div>
+                    <div class="card-zh">彩虹</div>
+                    <div class="card-vi">Cầu vồng</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🍃</div>
+                    <div class="card-zh">风</div>
+                    <div class="card-vi">Gió</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🍀</div>
+                    <div class="card-zh">好运的来源</div>
+                    <div class="card-vi">Nguồn gốc của vận may</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🌷</div>
+                    <div class="card-zh">平凡的美好</div>
+                    <div class="card-vi">Vẻ đẹp bình dị</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">👏</div>
+                    <div class="card-zh">为自己鼓掌</div>
+                    <div class="card-vi">Vỗ tay cổ vũ chính mình</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">💪</div>
+                    <div class="card-zh">相信自己</div>
+                    <div class="card-vi">Tin vào bản thân</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🌻</div>
+                    <div class="card-zh">向阳而生，自渡自愈</div>
+                    <div class="card-vi">Hướng về ánh sáng, tự vượt qua</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">💐</div>
+                    <div class="card-zh">做自己的洋桔梗</div>
+                    <div class="card-vi">Là bông cát tường của chính mình</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🌟</div>
+                    <div class="card-zh">什么是自信？</div>
+                    <div class="card-vi">Tự tin là gì?</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">✏️</div>
+                    <div class="card-zh">从橡皮到钢笔</div>
+                    <div class="card-vi">Từ cục tẩy đến bút máy</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🐦</div>
+                    <div class="card-zh">做自己的翅膀</div>
+                    <div class="card-vi">Là đôi cánh của chính mình</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🔋</div>
+                    <div class="card-zh">决心与坚持</div>
+                    <div class="card-vi">Quyết tâm và sự kiên trì</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🦁</div>
+                    <div class="card-zh">勇气</div>
+                    <div class="card-vi">Dũng khí</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🌱</div>
+                    <div class="card-zh">坚持的意义</div>
+                    <div class="card-vi">Ý nghĩa của sự kiên trì</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🌅</div>
+                    <div class="card-zh">天边的调色盘</div>
+                    <div class="card-vi">Bảng pha màu nơi chân trời</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🚀</div>
+                    <div class="card-zh">当下，即是最好的出发</div>
+                    <div class="card-vi">Hiện tại là điểm xuất phát tốt nhất</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🪞</div>
+                    <div class="card-zh">心是万物的倒影</div>
+                    <div class="card-vi">Tâm là gương phản chiếu vạn vật</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🕰️</div>
+                    <div class="card-zh">慢慢来，时间都知道</div>
+                    <div class="card-vi">Cứ từ từ, thời gian sẽ biết</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🌿</div>
+                    <div class="card-zh">把今天过成最好的昨天</div>
+                    <div class="card-vi">Sống hôm nay thành ngày hôm qua tốt nhất</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🌈</div>
+                    <div class="card-zh">时间的色彩</div>
+                    <div class="card-vi">Màu sắc của thời gian</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">👟</div>
+                    <div class="card-zh">用步伐丈量前程</div>
+                    <div class="card-vi">Dùng bước chân đo đạc tương lai</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🌻</div>
+                    <div class="card-zh">知恩，方得芳华</div>
+                    <div class="card-vi">Biết ơn mới có được sự tươi đẹp</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🪁</div>
+                    <div class="card-zh">空中的童话世界</div>
+                    <div class="card-vi">Thế giới cổ tích trên bầu trời</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🔄</div>
+                    <div class="card-zh">把“如果”换成“试试”</div>
+                    <div class="card-vi">Thay chữ “nếu như” bằng chữ “thử xem”</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🏃</div>
+                    <div class="card-zh">奔跑的姿态</div>
+                    <div class="card-vi">Tư thế chạy nước rút</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🧘</div>
+                    <div class="card-zh">沉心，慢行</div>
+                    <div class="card-vi">Tĩnh tâm, chậm bước</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🧱</div>
+                    <div class="card-zh">积微成著</div>
+                    <div class="card-vi">Tích tiểu thành đại</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🌳</div>
+                    <div class="card-zh">静待参天</div>
+                    <div class="card-vi">Lặng lẽ chờ ngày vươn cao</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🌱</div>
+                    <div class="card-zh">破土之前</div>
+                    <div class="card-vi">Trước khi phá vỡ mặt đất</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">⏳</div>
+                    <div class="card-zh">时间自有回响</div>
+                    <div class="card-vi">Thời gian ắt có hồi âm</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🐜</div>
+                    <div class="card-zh">无畏跌倒</div>
+                    <div class="card-vi">Không sợ vấp ngã</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">💐</div>
+                    <div class="card-zh">向妈妈告白</div>
+                    <div class="card-vi">Lời tâm sự gửi mẹ</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🌟</div>
+                    <div class="card-zh">心若有梦，路自有光</div>
+                    <div class="card-vi">Lòng có ước mơ, đường tự có ánh sáng</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">👀</div>
+                    <div class="card-zh">把目光收回</div>
+                    <div class="card-vi">Thu ánh mắt về chính mình</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🥚</div>
+                    <div class="card-zh">由内打破</div>
+                    <div class="card-vi">Phá vỡ từ bên trong</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">👷</div>
+                    <div class="card-zh">致敬劳动者</div>
+                    <div class="card-vi">Kính trọng người lao động</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🕊️</div>
+                    <div class="card-zh">自由的底气</div>
+                    <div class="card-vi">Nội lực của tự do</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🎯</div>
+                    <div class="card-zh">做自己的对手</div>
+                    <div class="card-vi">Làm đối thủ của chính mình</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div><div class="doc-card">
+                    <div class="card-icon">🌠</div>
+                    <div class="card-zh">做自己的摘星人</div>
+                    <div class="card-vi">Làm người hái sao của chính mình</div>
+                    <div class="card-audio-tag">🎧 朗读 · NGHE</div>
+                </div></div>
         </div>
 
         <!-- ===== 学习页面 ===== -->
@@ -3525,8 +3805,8 @@ body{
                     <span class="timer-display" id="timerDisplay">00:00</span>
                     <div class="timer-btn-group">
                         <button class="timer-btn start" id="timerStart">开始 / Bắt đầu</button>
-                        <button class="timer-btn pause" id="timerPause" disabled>暂停 / Tạm dừng</button>
-                        <button class="timer-btn stop" id="timerStop" disabled>结束 / Kết thúc</button>
+                        <button class="timer-btn pause" id="timerPause" disabled="">暂停 / Tạm dừng</button>
+                        <button class="timer-btn stop" id="timerStop" disabled="">结束 / Kết thúc</button>
                     </div>
                 </div>
                 <!-- 时间总结 -->
@@ -3544,26 +3824,27 @@ body{
                     <div class="word-detail-panel" id="wordPanel">
                         <div class="panel-label">✦ 词汇详情 · TỪ VỰNG</div>
                         <div class="detail-content" id="detailContent">
-                            <div class="detail-placeholder">🖱 悬停词汇 ·<br />Di chuột vào từ để xem chi tiết</div>
+                            <div class="detail-placeholder">🖱 悬停词汇 ·<br>Di chuột vào từ để xem chi tiết</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 底部按钮 -->
-                <div class="bottom-actions">
-                    <button class="action-btn" id="btnAudio">
-                        <span class="icon">🔊</span> 听朗读 · NGHE ĐỌC
-                    </button>
-                    <button class="action-btn primary" id="btnTranslate">
-                        <span class="icon">📖</span> 看翻译版 · XEM BẢN DỊCH
-                    </button>
-                    <button class="action-btn" id="btnPausePractice">
-                        <span class="icon">✧</span> 练停顿 · LUYỆN NGẮT NGHỈ
-                    </button>
-                    <button class="action-btn" id="btnPinyin">
-                        <span class="icon">🔤</span> 看拼音 · XEM PHIÊN ÂM
-                    </button>
-                </div>
+            </div>
+
+            <!-- 底部按钮 -->
+            <div class="bottom-actions">
+                <button class="action-btn" id="btnAudio">
+                    <span class="icon">🔊</span> 听朗读 · NGHE ĐỌC
+                </button>
+                <button class="action-btn primary" id="btnTranslate">
+                    <span class="icon">📖</span> 看翻译版 · XEM BẢN DỊCH
+                </button>
+                <button class="action-btn" id="btnPausePractice">
+                    <span class="icon">✧</span> 练停顿 · LUYỆN NGẮT NGHỈ
+                </button>
+                <button class="action-btn" id="btnPinyin">
+                    <span class="icon">🔤</span> 看拼音 · XEM PHIÊN ÂM
+                </button>
             </div>
         </div>
 
@@ -4445,5 +4726,6 @@ const HSK3_DATA=[{"n":1,"zh":"我们去机场接你们","vi":"Anh chị sẽ đ�
   window.goBackCustomGame = goBack;
 })();
 </script>
-</body>
-</html>
+
+
+</body></html>
