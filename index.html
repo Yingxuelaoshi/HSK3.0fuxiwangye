@@ -551,7 +551,7 @@ body{
 
 /* ===================== 复习页：四个练习按钮 ===================== */
 .rv-actions{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;
   margin-top:24px;padding-top:22px;border-top:1.5px dashed rgba(0,0,0,.12);
 }
 .rv-act{
@@ -839,10 +839,10 @@ body{
 .sent-item .zh{font-size:20px;line-height:1.8;}
 .sent-item .py{font-size:16.5px;margin-top:7px;}
 
-.rv-actions{gap:15px;margin-top:30px;padding-top:26px;}
-.rv-act{padding:18px 22px;border-radius:20px;font-size:16.5px;gap:15px;}
-.rv-act .ico{font-size:26px;}
-.rv-act small{font-size:13.5px;}
+.rv-actions{gap:10px;margin-top:30px;padding-top:26px;}
+.rv-act{padding:13px 10px;border-radius:16px;font-size:13px;gap:8px;}
+.rv-act .ico{font-size:20px;}
+.rv-act small{font-size:11px;}
 
 .game-panel{padding:42px 46px;}
 
@@ -2750,10 +2750,10 @@ button:focus-visible {
 
 /* ---------- 7. 四个练习按钮 ---------- */
 .rv-actions{
-  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-  gap:14px;
+  display:flex;flex-wrap:nowrap;
+  gap:10px;
   margin-top:28px;
-  padding:20px;
+  padding:16px;
   border-top:none;
   border-radius:24px;
   background:rgba(255,255,255,.52);
@@ -2761,11 +2761,12 @@ button:focus-visible {
   box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
 }
 .rv-act{
+  flex:1 1 0;min-width:0;
   flex-direction:column;
   align-items:center;
   text-align:center;
-  gap:10px;
-  padding:16px 12px;
+  gap:8px;
+  padding:14px 8px;
   border-radius:18px;
   border:1.5px solid rgba(0,0,0,.07);
   background:linear-gradient(180deg,#fff,#fffdfa);
@@ -2779,11 +2780,11 @@ button:focus-visible {
   box-shadow:0 18px 36px -20px var(--accent);
 }
 .rv-act .ico{
-  width:46px; height:46px;
+  width:40px; height:40px;
   display:grid; place-items:center;
   border-radius:15px;
   background:var(--accent-soft);
-  font-size:22px;
+  font-size:20px;
   flex-shrink:0;
   transition:all .24s;
 }
@@ -2829,7 +2830,7 @@ button:focus-visible {
   .gram-note{ font-size:15px; }
   .rv-text-card{ padding:18px 16px; border-radius:22px; }
   .rv-text-head{ padding:14px 14px; border-radius:15px; }
-  .rv-actions{ padding:16px; border-radius:20px; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); }
+  .rv-actions{ display:grid; flex-wrap:wrap; padding:16px; border-radius:20px; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); }
   .rv-act{ padding:14px 16px; border-radius:16px; }
   .rv-act .ico{ width:40px; height:40px; font-size:19px; border-radius:13px; }
 }
@@ -6866,6 +6867,12 @@ window.smartRecord = function (key, correct) {
         var spk = isAsk ? '' : (i % 2 === 0 ? 'A' : 'B') + '：';
         return '<span class="ln"><span class="spk">' + spk + '</span>' + esc(ln) + '</span>';
       }).join('');
+      /* 双小题板块：小题问句只放进“看文本”，不在答题区提前显示 */
+      if (isGroup) {
+        scriptHtml += q.subs.map(function (sub) {
+          return '<span class="ln"><span class="spk"></span>问：' + esc(sub.question) + '</span>';
+        }).join('');
+      }
     }
 
     /* —— 进度标注 —— */
@@ -6878,7 +6885,7 @@ window.smartRecord = function (key, correct) {
       promptHtml = '';
       stageHtml = q.subs.map(function (sub, s) {
         return '<div class="ls-sub">' +
-          '<div class="ls-sub-head"><div class="question-line">' + esc(sub.question) + '</div></div>' +
+          '<div class="ls-sub-head"><span class="ls-sub-num">第 ' + esc(sub.num) + ' 题</span></div>' +
           '<div class="ls-text-grid" data-sub="' + s + '">' +
             sub.options.map(function (o, i) {
               return '<button class="opt ls-opt" data-sub="' + s + '" data-i="' + i + '">' +
@@ -6934,9 +6941,8 @@ window.smartRecord = function (key, correct) {
                    '<span>' + esc(o) + '</span>' +
                  '</button>';
         }).join('') + '</div>';
-      promptHtml = '<div class="question-line">' + esc(q.question) + '</div>' +
-        (q.qvi ? '<div class="ls-qvi">' + esc(q.qvi) + '</div>' : '') +
-        (q.note ? '<div class="ls-qnote">' + esc(q.note) + '</div>' : '');
+      /* 问句不在答题区提前显示，只保留在“看文本”里 */
+      promptHtml = '';
     }
 
     const toggleHtml = '<button class="ls-text-toggle" id="lsTextToggle" disabled>🔒 看文本</button>';
@@ -7150,15 +7156,13 @@ window.smartRecord = function (key, correct) {
     });
 
     entries.forEach(function (e) {
-      const round = lsRoundTarget(lv, e.mode);
       const card = document.createElement('div');
       card.id = e.id;
       card.className = 'game-card';
       card.innerHTML =
         '<span class="gc-icon">' + e.icon + '</span>' +
         '<div class="gc-title">' + esc(e.title) + '</div>' +
-        '<div class="gc-sub">' + esc(e.sub) + '</div>' +
-        '<div class="gc-sub">🧠 智能抽题 · 每轮 ' + round + ' 题</div>';
+        '<div class="gc-sub">' + esc(e.sub) + '</div>';
       card.addEventListener('click', function () { openListening(e.mode, 'practice'); });
       grid.appendChild(card);
     });
